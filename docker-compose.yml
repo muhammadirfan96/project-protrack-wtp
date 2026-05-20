@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  protrack:
+    build: .
+    container_name: protrack
+    environment:
+      - VIRTUAL_HOST=protrack.webpunagaya.com
+      - VIRTUAL_PORT=4173
+      - LETSENCRYPT_HOST=protrack.webpunagaya.com
+      - LETSENCRYPT_EMAIL=muhammadirfan187@outlook.com
+    expose:
+      - "4173"
+    networks:
+      - proxy
+    # depends_on:
+    #   - nginx-proxy
+
+networks:
+  proxy:
+    external: true
